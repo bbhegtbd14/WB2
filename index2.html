@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<title>Pricing Card</title>
+
+<style>
+body {
+  font-family: Arial, sans-serif;
+  background: #f5f5f5;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+}
+
+.pricing {
+  width: 300px;
+  background: #fff;
+  box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+  padding: 20px;
+  border-radius: 10px;
+  text-align: center;
+  transition: transform 0.3s;
+}
+
+.pricing:hover {
+  transform: translateY(-5px);
+}
+
+.title {
+  font-size: 22px;
+  font-weight: bold;
+  margin-bottom: 10px;
+}
+
+.price {
+  font-size: 20px;
+  color: #28a745;
+  margin-bottom: 15px;
+}
+
+.features {
+  list-style: none;
+  padding: 0;
+  margin-bottom: 20px;
+}
+
+.features li {
+  padding: 6px;
+  border-bottom: 1px solid #eee;
+}
+
+.btn {
+  background: #007bff;
+  color: white;
+  padding: 10px 20px;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.btn:hover {
+  background: #0056b3;
+}
+</style>
+</head>
+
+<body>
+
+<div id="app"></div>
+
+<script>
+function createPricingCard(title, price, features) {
+  const card = document.createElement("div");
+  card.className = "pricing";
+
+  const titleEl = document.createElement("h2");
+  titleEl.className = "title";
+  titleEl.textContent = title;
+
+  const priceEl = document.createElement("p");
+  priceEl.className = "price";
+  priceEl.textContent = price;
+
+  const list = document.createElement("ul");
+  list.className = "features";
+
+  features.forEach(feature => {
+    const li = document.createElement("li");
+    li.textContent = feature;
+    list.appendChild(li);
+  });
+
+  const btn = document.createElement("button");
+  btn.className = "btn";
+  btn.textContent = "Démarrer l'essai";
+
+  btn.addEventListener("click", () => {
+    alert(`Vous avez choisi : ${title}`);
+  });
+
+  card.appendChild(titleEl);
+  card.appendChild(priceEl);
+  card.appendChild(list);
+  card.appendChild(btn);
+
+  return card;
+}
+
+// Exemple d'utilisation
+const app = document.getElementById("app");
+
+app.appendChild(
+  createPricingCard("Forfait de base", "9,99 $/mois", [
+    "1 Go de stockage",
+    "Assistance de base",
+    "Toutes les fonctionnalités principales"
+  ])
+);
+</script>
+
+</body>
+</html>
